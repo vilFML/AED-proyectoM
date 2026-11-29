@@ -1,9 +1,12 @@
 package cl.uchile.dcc
 package items.potions
 
+import actions.offensive.{Attack, Thunder}
 import actions.use.ConsumePotion
+import entities.Enemy
 import entities.characters.Knight
 import entities.characters.magic.BlackMage
+import items.weapons.magical.Rod
 
 import munit.FunSuite
 
@@ -56,5 +59,27 @@ class PotionEffectsTest extends FunSuite {
 
     assertEquals(knight.healthPoints, 50)
     assertEquals(knight.getMaxActionPoints, 50f)
+  }
+
+  test("a magic damage potion increases Thunder damage") {
+    blackMage.equipWeapon(new Rod())
+    blackMage.doAction(consume, new MagicDmgPotion())
+    val target = new Enemy()
+    blackMage.doAction(new Thunder, target)
+    assertEquals(target.healthPoints, 30)
+    assertEquals(blackMage.currentMana, 85)
+  }
+
+  test("a defense potion reduces incoming physical damage") {
+    knight.doAction(consume, new DefensePotion())
+    val attacker = new Enemy()
+    attacker.doAction(new Attack, knight)
+    assertEquals(knight.healthPoints, 100)
+  }
+
+  test("a mana potion never restores below zero spent mana") {
+    blackMage.spendMana(5)
+    blackMage.doAction(consume, new ManaPotion())
+    assertEquals(blackMage.currentMana, 100)
   }
 }

@@ -44,9 +44,9 @@ trait BaseTarget extends Target {
     reject("Meteor")
 
   /**
-   * el objetivo no recibe Cure
-   * @param cure acción recibida
-   * @param source unidad que cura
+   * the target does not receive Cure
+   * @param cure received action
+   * @param source unit casting the cure
    */
   override def receiveCure(cure: Cure, source: Source): Unit =
     reject("Cure")

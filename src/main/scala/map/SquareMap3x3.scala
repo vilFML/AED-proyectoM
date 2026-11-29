@@ -15,7 +15,7 @@ class SquareMap3x3 extends GameMap {
    *   2 |0|1|2
    */
   protected val board: Array[Array[Panel]] = Array.ofDim[Panel](3, 3)
-  var i: Int = 0
+  private var i: Int = 0
   while (i < 3) {
     var j: Int = 0
     while (j < 3) {

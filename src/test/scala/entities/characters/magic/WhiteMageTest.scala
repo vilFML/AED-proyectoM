@@ -28,6 +28,11 @@ class WhiteMageTest extends FunSuite {
     }
   }
 
+  test("WhiteMage accepts a Wand through equipWeapon") {
+    whiteMage.equipWeapon(new Wand())
+    assertEquals(whiteMage.getMaxActionPoints, 16.25f)
+  }
+
   test("WhiteMage mana consumption") {
     assert(whiteMage.canSpendMana(50))
     whiteMage.spendMana(30)

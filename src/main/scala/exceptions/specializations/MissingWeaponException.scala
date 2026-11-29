@@ -4,7 +4,7 @@ package exceptions.specializations
 import exceptions.GameException
 
 /**
- * character cant equip if no weapon
+ * source has no usable weapon for the requested action
  * @param message to display
  */
 class MissingWeaponException(message: String) extends GameException(message){

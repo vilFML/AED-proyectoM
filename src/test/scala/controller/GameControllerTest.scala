@@ -59,4 +59,10 @@ class GameControllerTest extends FunSuite {
     assert(controller.getAvailableActions(blackMage).exists(_.getActionName == "Thunder"))
   }
 
+  test("executeAction returns false when the target rejects the action") {
+    controller.registerUnit(knight)
+    controller.advanceTurn()
+    val result = controller.executeAction(new Attack, new Sword())
+    assertEquals(result, false)
+  }
 }

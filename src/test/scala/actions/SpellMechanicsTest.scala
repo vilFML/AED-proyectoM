@@ -6,7 +6,7 @@ import actions.support.{Cure, Purification}
 import entities.Enemy
 import entities.characters.Knight
 import entities.characters.magic.{BlackMage, WhiteMage}
-import exceptions.specializations.{InsufficientManaException, InvalidActionException, InvalidTargetException, MissingWeaponException}
+import exceptions.specializations.{DefeatedUnitException, InsufficientManaException, InvalidActionException, InvalidTargetException, MissingWeaponException}
 import items.weapons.magical.{Rod, Wand}
 
 import munit.FunSuite
@@ -138,6 +138,28 @@ class SpellMechanicsTest extends FunSuite {
 
     intercept[InvalidTargetException] {
       whiteMage.doAction(new Purification, knight)
+    }
+  }
+
+  test("Purification leaves the target health unchanged") {
+    whiteMage.equipWeapon(new Wand())
+    val before = enemy.healthPoints
+    whiteMage.doAction(new Purification, enemy)
+    assertEquals(enemy.healthPoints, before)
+    assertEquals(whiteMage.currentMana, 90)
+  }
+
+  test("Meteor without a magical weapon throws MissingWeaponException") {
+    intercept[MissingWeaponException] {
+      blackMage.doAction(new Meteor, enemy)
+    }
+  }
+
+  test("Cure on a defeated target throws DefeatedUnitException") {
+    whiteMage.equipWeapon(new Wand())
+    knight.healthPoints = 0
+    intercept[DefeatedUnitException] {
+      whiteMage.doAction(new Cure, knight)
     }
   }
 }

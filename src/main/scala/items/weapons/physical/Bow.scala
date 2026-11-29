@@ -5,7 +5,7 @@ import controller.Source
 
 /**
  * bow: physical damage, medium weight
- * @param name wewapon name
+ * @param name weapon name
  */
 class Bow(var name: String = "Bow") extends AbstractPhysicalWeapon {
   /**

@@ -15,6 +15,7 @@ import map.Panel
 /**
  * shared game unit behavior
  * groups stats, action bars, equipment and action reception
+ * @param name unit display name
  */
 abstract class AbstractCharacter(val name: String) extends AbstractSource with BaseTarget with Entity {
 
@@ -58,8 +59,7 @@ abstract class AbstractCharacter(val name: String) extends AbstractSource with B
   protected var magicBonus: Double = 0.0
 
   /**
-   * puntos máximos de acción; se recalculan con el peso
-   * max action points, recalculation by weight
+   * maximum action points, recalculated from weight
    */
   private var maxActionPoints: Float = 100
 
@@ -198,7 +198,7 @@ abstract class AbstractCharacter(val name: String) extends AbstractSource with B
 
   /**
    * unit executable actions
-   * @return avaliable actions
+   * @return available actions
    */
   override def getAvailableActions: List[Action] = availableActions
 
@@ -258,8 +258,8 @@ abstract class AbstractCharacter(val name: String) extends AbstractSource with B
   private var currentPosition: Option[Panel] = None
 
   /**
-   * check if unit is alive
-   * @return
+   * checks if the unit is alive
+   * @return true when health points are positive
    */
   override def isAlive: Boolean = {
     if healthPoints > 0 then true

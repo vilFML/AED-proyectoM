@@ -4,8 +4,7 @@ package exceptions.specializations
 import exceptions.GameException
 
 /**
- * purification only to enemy
- * cure only for playable character
+ * target does not accept the received action
  * @param message to display
  */
 class InvalidTargetException(message: String) extends GameException(message){

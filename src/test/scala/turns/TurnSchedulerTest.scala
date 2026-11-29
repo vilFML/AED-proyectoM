@@ -11,14 +11,14 @@ import scala.compiletime.uninitialized
 class TurnSchedulerTest extends FunSuite {  
   private var scheduler: TurnScheduler = uninitialized
   private var character: WhiteMage = uninitialized
-  private var pj2: BlackMage = uninitialized
-  private var pj3: Knight = uninitialized
+  private var secondUnit: BlackMage = uninitialized
+  private var thirdUnit: Knight = uninitialized
   
   override def beforeEach(context: BeforeEach): Unit = {
     scheduler = new BaseTurnScheduler
     character = new WhiteMage("Moon")
-    pj2 = new BlackMage("Andromeda")
-    pj3 = new Knight("Thrall")
+    secondUnit = new BlackMage("Andromeda")
+    thirdUnit = new Knight("Thrall")
   }
 
   test("new turnScheduler has no units") {
@@ -42,31 +42,31 @@ class TurnSchedulerTest extends FunSuite {
   test("removed character is no longer in turn") {
     scheduler.setInTurnUnit(character)
     assertEquals(scheduler.isInTurn(character), true)
-    scheduler.setInTurnUnit(pj2)
+    scheduler.setInTurnUnit(secondUnit)
     assertEquals(scheduler.isInTurn(character), false)
   }
 
   test("Turnscheduler asks every character to calculate its max action points."){
     scheduler.addUnit(character)
-    scheduler.addUnit(pj2)
+    scheduler.addUnit(secondUnit)
 
     val pj1MaxActionPoints: Float = character.getMaxActionPoints
-    val pj2MaxActionPoints: Float = pj2.getMaxActionPoints
+    val secondUnitMaxActionPoints: Float = secondUnit.getMaxActionPoints
 
     assertEquals(pj1MaxActionPoints, 15f)
-    assertEquals(pj2MaxActionPoints, 20f)
+    assertEquals(secondUnitMaxActionPoints, 20f)
 
     scheduler.calculateAllMaxActionBars()
   }
 
   test("TurnScheduler increases every character action point by 20"):
     scheduler.addUnit(character)
-    scheduler.addUnit(pj2)
+    scheduler.addUnit(secondUnit)
 
     scheduler.increaseActionBars(20f)
 
     assertEquals(character.getCurrentActionPoints, 35f)
-    assertEquals(pj2.getCurrentActionPoints, 40f)
+    assertEquals(secondUnit.getCurrentActionPoints, 40f)
 
   test("Turn scheduler considers there is no character in turn, returns None."):
     assertEquals(scheduler.getInTurnUnit, None)
@@ -100,11 +100,11 @@ class TurnSchedulerTest extends FunSuite {
     assertEquals(result.head._1, "Moon")
 
 
-  test("Only PJ with completed action bars appear in completed action bar list"):
+  test("Only units with completed action bars appear in completed action bar list"):
     character.updateActionBarCompletedStatus(true)
 
     scheduler.addUnit(character)
-    scheduler.addUnit(pj2)
+    scheduler.addUnit(secondUnit)
 
     val result = scheduler.getCompletedActionBarsUnits
 
@@ -114,16 +114,16 @@ class TurnSchedulerTest extends FunSuite {
 
   test("Completed ActionBar list is ordered by AP remaining"):
     character.updateActionBarCompletedStatus(true)
-    pj2.updateActionBarCompletedStatus(true)
-    pj3.updateActionBarCompletedStatus(true)
+    secondUnit.updateActionBarCompletedStatus(true)
+    thirdUnit.updateActionBarCompletedStatus(true)
 
     character.setCurrentActionPoints(30f)
-    pj2.setCurrentActionPoints(90f)
-    pj3.setCurrentActionPoints(50f)
+    secondUnit.setCurrentActionPoints(90f)
+    thirdUnit.setCurrentActionPoints(50f)
 
     scheduler.addUnit(character)
-    scheduler.addUnit(pj2)
-    scheduler.addUnit(pj3)
+    scheduler.addUnit(secondUnit)
+    scheduler.addUnit(thirdUnit)
 
     val resultList = scheduler.getCompletedActionBarsUnits
     val names = resultList.map(_._1)
@@ -131,6 +131,16 @@ class TurnSchedulerTest extends FunSuite {
 
     assertEquals(names, List("Andromeda", "Thrall", "Moon"))
     assertEquals(remainingAPs, List(90f, 50f, 30f))
+
+  test("removing a unit decreases the managed count") {
+    scheduler.addUnit(character)
+    scheduler.removeUnit(character)
+    assertEquals(scheduler.getTotalManagedCharacters, 0)
+  }
+
+  test("increasing a bar to its maximum marks it completed") {
+    scheduler.addUnit(character)
+    scheduler.increaseActionBars(15f)
+    assertEquals(character.isActionBarCompleted, true)
+  }
 }
-
-

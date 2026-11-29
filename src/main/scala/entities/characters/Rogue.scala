@@ -19,7 +19,7 @@ class Rogue(name: String = "Rogue") extends AbstractCharacter(name) {
   var healthPoints: Int = 50
   /** attack points */
   var attackPoints: Int = 35
-  /** defenese points */
+  /** defense points */
   var defensePoints: Int = 5
   /** unit weight */
   var weight: Int = 10

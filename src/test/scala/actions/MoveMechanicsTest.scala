@@ -2,7 +2,7 @@ package cl.uchile.dcc
 package actions
 
 import entities.characters.Knight
-import exceptions.specializations.InvalidMoveException
+import exceptions.specializations.{DefeatedUnitException, InvalidMoveException}
 import map.SingularPanel
 
 import munit.FunSuite
@@ -54,6 +54,26 @@ class MoveMechanicsTest extends FunSuite {
 
     intercept[InvalidMoveException] {
       knight.doAction(new Move, origin)
+    }
+  }
+
+  test("moving twice removes the unit from the previous panel") {
+    knight.moveTo(origin)
+    knight.doAction(new Move, adjacent)
+    knight.doAction(new Move, far)
+
+    assertEquals(origin.getLocalUnits.size, 0)
+    assert(adjacent.getLocalUnits.isEmpty)
+    assert(far.getLocalUnits.contains(knight))
+    assert(knight.position.contains(far))
+  }
+
+  test("a defeated unit cannot move") {
+    knight.healthPoints = 0
+    knight.moveTo(origin)
+
+    intercept[DefeatedUnitException] {
+      knight.doAction(new Move, adjacent)
     }
   }
 }

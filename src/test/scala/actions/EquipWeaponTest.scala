@@ -2,10 +2,11 @@ package cl.uchile.dcc
 package actions
 
 import actions.use.EquipWeapon
-import entities.characters.Knight
+import entities.characters.{Archer, Knight}
 import exceptions.specializations.{InvalidTargetException, InvalidWeaponException}
 import items.weapons.magical.Rod
-import items.weapons.physical.Sword
+import items.weapons.NoWeapon
+import items.weapons.physical.{Bow, Sword}
 
 import munit.FunSuite
 
@@ -40,5 +41,17 @@ class EquipWeaponTest extends FunSuite {
     intercept[InvalidTargetException] {
       knight.doAction(action, knight)
     }
+  }
+
+  test("an archer equips a bow through the action") {
+    val archer = new Archer()
+    archer.doAction(action, new Bow())
+    assertEquals(archer.getMaxActionPoints, 17.5f)
+  }
+
+  test("equipping NoWeapon unequips and recalculates action points") {
+    knight.doAction(action, new Sword())
+    knight.doAction(action, new NoWeapon())
+    assertEquals(knight.getMaxActionPoints, 50f)
   }
 }

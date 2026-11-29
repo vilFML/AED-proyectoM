@@ -2,11 +2,14 @@ package cl.uchile.dcc
 package actions
 
 import actions.offensive.Attack
+import actions.support.Cure
 import actions.use.{ConsumePotion, EquipWeapon}
 import entities.Enemy
 import entities.characters.Knight
+import entities.characters.magic.WhiteMage
 import exceptions.specializations.InvalidTargetException
 import items.potions.HealthPotion
+import items.weapons.magical.Wand
 import items.weapons.physical.Sword
 import map.SingularPanel
 
@@ -58,6 +61,20 @@ class TargetRejectionTest extends FunSuite {
   test("a character rejects a consume action as target") {
     intercept[InvalidTargetException] {
       knight.doAction(new ConsumePotion, enemy)
+    }
+  }
+
+  test("a weapon rejects a Cure action") {
+    val whiteMage = new WhiteMage()
+    whiteMage.equipWeapon(new Wand())
+    intercept[InvalidTargetException] {
+      whiteMage.doAction(new Cure, new Sword())
+    }
+  }
+
+  test("a panel rejects a ConsumePotion action") {
+    intercept[InvalidTargetException] {
+      knight.doAction(new ConsumePotion, new SingularPanel(0, 0))
     }
   }
 }

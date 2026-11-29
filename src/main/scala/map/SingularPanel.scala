@@ -10,9 +10,13 @@ import scala.collection.mutable
  */
 class SingularPanel(inX: Int = 0, inY: Int = 0) extends Panel {
   /**
-   * has coordinates
+   * x coordinate
    */
   val x: Int = inX
+
+  /**
+   * y coordinate
+   */
   val y: Int = inY
 
   /**

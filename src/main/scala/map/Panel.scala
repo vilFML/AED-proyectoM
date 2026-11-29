@@ -14,7 +14,7 @@ import scala.collection.mutable
  */
 trait Panel extends BaseTarget {
   /**
-   * coordenada x
+   * x coordinate
    */
   val x: Int
 

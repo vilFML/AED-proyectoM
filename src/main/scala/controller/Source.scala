@@ -22,20 +22,20 @@ trait Source {
   def doAction(action: Action, target: Target): Unit
 
   /**
-   * source gives respective points by role
-   * @return
+   * physical attack power of the source
+   * @return attack power as a double
    */
   def attackPower: Double
 
   /**
-   * source has magic power
-   * @return
+   * magical power of the source
+   * @return magic power as a double
    */
   def magicPower: Double
 
   /**
-   * source has heal power
-   * @return
+   * healing power of the source
+   * @return heal power as a double
    */
   def healPower: Double
 
@@ -153,7 +153,7 @@ trait Source {
 
   /**
    * changes panel source to indicated
-   * @param panel destionation panel
+   * @param panel destination panel
    */
   def moveTo(panel: Panel): Unit
 }

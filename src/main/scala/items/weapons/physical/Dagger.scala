@@ -4,7 +4,7 @@ package items.weapons.physical
  import controller.Source
 
 /**
- * dagger: physical damage, loe weight
+ * dagger: physical damage, low weight
  * @param name weapon name
  */
 class Dagger(var name: String = "Dagger") extends AbstractPhysicalWeapon {

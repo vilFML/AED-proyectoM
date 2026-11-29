@@ -2,7 +2,7 @@ package cl.uchile.dcc
 package entities
 
 import actions.offensive.Attack
-import actions.support.Cure
+import actions.support.{Cure, Purification}
 import actions.{Action, Move}
 import controller.Source
 import entities.characters.AbstractCharacter
@@ -11,6 +11,7 @@ import exceptions.specializations.InvalidTargetException
 
 /**
  * class for enemy units
+ * @param name enemy display name
  */
 class Enemy(name: String = "Enemy") extends AbstractCharacter(name) {
 
@@ -81,7 +82,7 @@ class Enemy(name: String = "Enemy") extends AbstractCharacter(name) {
    * @param purification action to receive
    * @param source who casts it
    */
-  override def receivePurification(purification: actions.support.Purification, source: Source): Unit = ()
+  override def receivePurification(purification: Purification, source: Source): Unit = ()
 
   /**
    * initialize action points

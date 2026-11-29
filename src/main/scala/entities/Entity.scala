@@ -5,8 +5,8 @@ import actions.Action
 import controller.{Source, Target}
 
 /**
- * Person interface
- *  represent every game unit
+ * Game unit interface
+ * represents every game unit
  */
 
 trait Entity extends Source with Target{
@@ -42,7 +42,7 @@ trait Entity extends Source with Target{
   def getWeight: Float
 
   /**
-   * calculate the max action points for the PJ
+   * calculates the maximum action points for the unit
    */
   def calculateMaxActionPoints(): Unit
 

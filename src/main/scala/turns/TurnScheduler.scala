@@ -8,43 +8,50 @@ import entities.Entity
  */
 trait TurnScheduler {
   /**
-   * add unit
+   * adds a unit to the scheduler
+   * @param character unit to add
    */
   def addUnit(character: Entity): Unit
 
   /**
-   * remove unit
+   * removes a unit from the scheduler
+   * @param character unit to remove
    */
   def removeUnit(character: Entity): Unit
 
   /**
-   * get if character is currently in its turn
+   * checks if a character is currently in its turn
+   * @param character unit to check
+   * @return true when the unit is in turn
    */
   def isInTurn(character: Entity): Boolean
 
   /**
-   * cantidad de unidades administradas por el scheduler
-   * @return número de unidades registradas
+   * number of units managed by the scheduler
+   * @return number of registered units
    */
   def getTotalManagedCharacters: Int
 
   /**
-   * pide a todas las unidades administradas que recalculen sus puntos máximos de acción
+   * asks every managed unit to recalculate its maximum action points
    */
   def calculateAllMaxActionBars(): Unit
 
   /**
-   * restart units action bars
+   * restarts a unit action bar
+   * @param character unit whose bar is restarted
    */
   def rebootActionBars(character: Entity): Unit
 
   /**
-   * increase every action bar by a magnitude
+   * increases every action bar by a magnitude
+   * @param amount action points to add
    */
   def increaseActionBars(amount: Float): Unit
 
   /**
-   * signal if a unit completed its action bar
+   * signals if a unit completed its action bar
+   * @param character unit to notify
    */
   def notifyCompletedActionBar(character: Entity): Unit
 
@@ -56,14 +63,15 @@ trait TurnScheduler {
   def getCompletedActionBarsUnits: List[(String, Float)]
 
   /**
-   * output the unit in turn
-   * gives access to the object
+   * outputs the unit in turn
+   * @return the in-turn unit, or None when no unit is in turn
    */
   def getInTurnUnit: Option[Entity]
 
   /**
-   * can modify the currently in-turn character
-   * returns true if changed character
+   * changes the currently in-turn character
+   * @param character new in-turn unit
+   * @return true when the in-turn unit changes
    */
   def setInTurnUnit(character: Entity): Boolean
 }

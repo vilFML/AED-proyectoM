@@ -5,7 +5,8 @@ import entities.characters.AbstractCharacter
 import exceptions.specializations.InsufficientManaException
 
 /**
- * mana playable character subespecialization
+ * magical playable character specialization
+ * @param name unit display name
  */
 abstract class AbstractMagicCharacter(name: String) extends AbstractCharacter(name) {
   /**
@@ -42,7 +43,7 @@ abstract class AbstractMagicCharacter(name: String) extends AbstractCharacter(na
 
   /**
    * pays the mana cost of a spell.
-   * the source pays before the target validates the action
+   * the weapon is checked first, then mana is spent before the target validates the action
    * @param manaCost points to spend
    */
   protected def payForSpell(manaCost: Int): Unit = {

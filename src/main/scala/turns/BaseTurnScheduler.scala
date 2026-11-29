@@ -6,13 +6,13 @@ import entities.Entity
 import scala.collection.mutable
 
 /**
- * concrece implementation of turn scheduler
- * keeps every units registerd and in-turn unit
+ * concrete implementation of turn scheduler
+ * keeps every registered unit and the in-turn unit
  */
 class BaseTurnScheduler extends TurnScheduler {
 
   /**
-   * Stores pjs names with its reference, starts empty
+   * Stores unit names with their references, starts empty
    */
   private val managedCharacters: mutable.Map[String, Entity] = mutable.Map[String, Entity]()
 
@@ -72,7 +72,11 @@ class BaseTurnScheduler extends TurnScheduler {
    * asks every unit to recalculate their max action points
    */
   override def calculateAllMaxActionBars(): Unit = {
-    for character <- managedCharacters.values do character.calculateMaxActionPoints()
+    val iterator = managedCharacters.valuesIterator
+    while (iterator.hasNext) {
+      val character = iterator.next()
+      character.calculateMaxActionPoints()
+    }
   }
 
   /**
@@ -85,12 +89,15 @@ class BaseTurnScheduler extends TurnScheduler {
    * increases every unit action bar, marks completed
    * @param amount amount to increase
    */
-  override def increaseActionBars(amount: Float): Unit =
-    for (character <- managedCharacters.values) {
+  override def increaseActionBars(amount: Float): Unit = {
+    val iterator = managedCharacters.valuesIterator
+    while (iterator.hasNext) {
+      val character = iterator.next()
       character.increaseActionPoints(amount)
       if (character.getCurrentActionPoints >= character.getMaxActionPoints)
         character.updateActionBarCompletedStatus(true)
     }
+  }
 
   /**
    * notifies if unit completed action bar
@@ -104,10 +111,11 @@ class BaseTurnScheduler extends TurnScheduler {
     }
 
   /**
-   * output the unit in turn
+   * outputs the unit in turn
+   * @return the in-turn unit, or None when no unit is in turn
    */
   override def getInTurnUnit: Option[Entity] = {
-    var returnChar: Option[Entity] = None                                       //asumes no char is in turn
+    var returnChar: Option[Entity] = None                                       //assumes no char is in turn
     if (currentlyInTurnCharacter.isEmpty) {
       println("There is no character currently in turn.")
     }
@@ -120,9 +128,9 @@ class BaseTurnScheduler extends TurnScheduler {
   }
 
   /**
-   * change character currently in turn
-   * @param character
-   * @return true if changed
+   * changes the character currently in turn
+   * @param character new in-turn unit
+   * @return true when the in-turn unit changes
    */
   override def setInTurnUnit(character: Entity): Boolean = {
     var res: Boolean = false
@@ -144,13 +152,16 @@ class BaseTurnScheduler extends TurnScheduler {
    *  @return a list to store order
    */
   override def getCompletedActionBarsUnits: List[(String, Float)] =
-    // 1. get (name, surplus) of completed action charcts
+    // 1. get (name, surplus) of completed action characters
     val completedSurplus: mutable.ListBuffer[(String, Float)] =
       mutable.ListBuffer.empty[(String, Float)]
 
-    for character <- managedCharacters.values do
-      if character.isActionBarCompleted then                                           //check completed action bar per charact
-        completedSurplus += ((character.name, character.getCurrentActionPoints))              //add to list
+    val iterator = managedCharacters.valuesIterator
+    while (iterator.hasNext) {
+      val character = iterator.next()
+      if (character.isActionBarCompleted)
+        completedSurplus += ((character.name, character.getCurrentActionPoints))
+    }
 
     // 2. Order by AP surplus
     val ordered: List[(String, Float)] =
@@ -158,11 +169,15 @@ class BaseTurnScheduler extends TurnScheduler {
 
     // 3. Print the result
     if ordered.isEmpty then
-      println("No character has completed its action bar.")                     //print if theres no completed action bar
+      println("No character has completed its action bar.")                     //print if there is no completed action bar
     else
       println("Characters with completed action bar (by remaining AP):")
-      for (name, ap) <- ordered do
-        println(s"  $name — $ap AP")                                            //print character with AP, 1 per line
+      var index = 0
+      while (index < ordered.length) {
+        val entry = ordered(index)
+        println(s"  ${entry._1} — ${entry._2} AP")
+        index += 1
+      }
 
     ordered
 }
