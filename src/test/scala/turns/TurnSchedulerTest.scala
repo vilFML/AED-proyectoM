@@ -1,8 +1,8 @@
 package cl.uchile.dcc
 package turns
 
-import persons.characters.Knight
-import persons.characters.magicChars.{BlackMage, WhiteMage}
+import entities.characters.Knight
+import entities.characters.magic.{BlackMage, WhiteMage}
 
 import munit.FunSuite
 
@@ -10,13 +10,13 @@ import scala.compiletime.uninitialized
 
 class TurnSchedulerTest extends FunSuite {  
   private var scheduler: TurnScheduler = uninitialized
-  private var pj: WhiteMage = uninitialized
+  private var character: WhiteMage = uninitialized
   private var pj2: BlackMage = uninitialized
   private var pj3: Knight = uninitialized
   
   override def beforeEach(context: BeforeEach): Unit = {
-    scheduler = new TurnScheduler
-    pj = new WhiteMage("Moon")
+    scheduler = new BaseTurnScheduler
+    character = new WhiteMage("Moon")
     pj2 = new BlackMage("Andromeda")
     pj3 = new Knight("Thrall")
   }
@@ -26,31 +26,31 @@ class TurnSchedulerTest extends FunSuite {
   }
 
   test("turn scheduler can add units") {
-    scheduler.addUnit(pj)
+    scheduler.addUnit(character)
     assertEquals(scheduler.getTotalManagedCharacters, 1)
   }
 
   test("isInTurn is true for an added character") {
-    scheduler.setInTurnUnit(pj)
-    assertEquals(scheduler.isInTurn(pj), true)
+    scheduler.setInTurnUnit(character)
+    assertEquals(scheduler.isInTurn(character), true)
   }
 
   test("isInTurn is false for a character that was never added") {
-    assertEquals(scheduler.isInTurn(pj), false)
+    assertEquals(scheduler.isInTurn(character), false)
   }
 
   test("removed character is no longer in turn") {
-    scheduler.setInTurnUnit(pj)
-    assertEquals(scheduler.isInTurn(pj), true)
+    scheduler.setInTurnUnit(character)
+    assertEquals(scheduler.isInTurn(character), true)
     scheduler.setInTurnUnit(pj2)
-    assertEquals(scheduler.isInTurn(pj), false)
+    assertEquals(scheduler.isInTurn(character), false)
   }
 
-  test("Turnscheduler asks every pj to calculate its max action points."){
-    scheduler.addUnit(pj)
+  test("Turnscheduler asks every character to calculate its max action points."){
+    scheduler.addUnit(character)
     scheduler.addUnit(pj2)
 
-    val pj1MaxActionPoints: Float = pj.getMaxActionPoints
+    val pj1MaxActionPoints: Float = character.getMaxActionPoints
     val pj2MaxActionPoints: Float = pj2.getMaxActionPoints
 
     assertEquals(pj1MaxActionPoints, 15f)
@@ -59,31 +59,31 @@ class TurnSchedulerTest extends FunSuite {
     scheduler.calculateAllMaxActionBars()
   }
 
-  test("TurnScheduler increases every pj action point by 20"):
-    scheduler.addUnit(pj)
+  test("TurnScheduler increases every character action point by 20"):
+    scheduler.addUnit(character)
     scheduler.addUnit(pj2)
 
     scheduler.increaseActionBars(20f)
 
-    assertEquals(pj.getCurrentActionPoints, 35f)
+    assertEquals(character.getCurrentActionPoints, 35f)
     assertEquals(pj2.getCurrentActionPoints, 40f)
 
   test("Turn scheduler considers there is no character in turn, returns None."):
     assertEquals(scheduler.getInTurnUnit, None)
 
   test("Turn scheduler changes character in turn."):
-    assertEquals(scheduler.setInTurnUnit(pj),true)
+    assertEquals(scheduler.setInTurnUnit(character),true)
 
   test("Turn scheduler doesnt change the in-turn character if already in turn."):
-    assertEquals(scheduler.setInTurnUnit(pj), true)
-    assertEquals(scheduler.setInTurnUnit(pj), false)
+    assertEquals(scheduler.setInTurnUnit(character), true)
+    assertEquals(scheduler.setInTurnUnit(character), false)
 
   test("When theres no action bar completed, turn scheduler gets an empty list"):
     val resultList = scheduler.getCompletedActionBarsUnits
     assert(resultList.isEmpty)
 
   test("List empty if theres no characters with completed action bar."):
-    scheduler.addUnit(pj)
+    scheduler.addUnit(character)
 
     val result: List[(String, Float)] =
       scheduler.getCompletedActionBarsUnits
@@ -91,8 +91,8 @@ class TurnSchedulerTest extends FunSuite {
     assert(result.isEmpty)
 
   test("Character with completed action bar appears in completed action bar list"):
-    pj.updateActionBarCompletedStatus(true)
-    scheduler.addUnit(pj)
+    character.updateActionBarCompletedStatus(true)
+    scheduler.addUnit(character)
 
     val result = scheduler.getCompletedActionBarsUnits
 
@@ -101,9 +101,9 @@ class TurnSchedulerTest extends FunSuite {
 
 
   test("Only PJ with completed action bars appear in completed action bar list"):
-    pj.updateActionBarCompletedStatus(true)
+    character.updateActionBarCompletedStatus(true)
 
-    scheduler.addUnit(pj)
+    scheduler.addUnit(character)
     scheduler.addUnit(pj2)
 
     val result = scheduler.getCompletedActionBarsUnits
@@ -113,15 +113,15 @@ class TurnSchedulerTest extends FunSuite {
 
 
   test("Completed ActionBar list is ordered by AP remaining"):
-    pj.updateActionBarCompletedStatus(true)
+    character.updateActionBarCompletedStatus(true)
     pj2.updateActionBarCompletedStatus(true)
     pj3.updateActionBarCompletedStatus(true)
 
-    pj.setCurrentActionPoints(30f)
+    character.setCurrentActionPoints(30f)
     pj2.setCurrentActionPoints(90f)
     pj3.setCurrentActionPoints(50f)
 
-    scheduler.addUnit(pj)
+    scheduler.addUnit(character)
     scheduler.addUnit(pj2)
     scheduler.addUnit(pj3)
 

@@ -2,12 +2,17 @@ package cl.uchile.dcc
 package actions
 
 import actions.use.ConsumePotion
-import persons.Enemy
-import persons.characters.Knight
+import entities.Enemy
+import entities.characters.Knight
+import exceptions.specializations.InvalidTargetException
+import items.potions.HealthPotion
+
 import munit.FunSuite
+
 import scala.compiletime.uninitialized
 
 class ConsumePotionTest extends FunSuite {
+
   var action: ConsumePotion = uninitialized
   var knight: Knight = uninitialized
   var enemy: Enemy = uninitialized
@@ -22,7 +27,15 @@ class ConsumePotionTest extends FunSuite {
     assertEquals(action.getActionName, "Consume Potion")
   }
 
-  test("Consume Potion dispatches successfully to target") {
-    action.doAction(knight, enemy)
+  test("Consume Potion applies the potion effect to the source") {
+    knight.healthPoints = 50
+    knight.doAction(action, new HealthPotion())
+    assertEquals(knight.healthPoints, 60)
+  }
+
+  test("Consuming a target that is not a potion throws InvalidTargetException") {
+    intercept[InvalidTargetException] {
+      knight.doAction(action, enemy)
+    }
   }
 }

@@ -10,5 +10,15 @@ abstract class AbstractMagicalWeapon extends AbstractWeapon {
   /**
    * magical damage type
    */
-  val dmgType: String = "Magical"
+  val damageType: String = "Magical"
+
+  /**
+   * a magical weapon can always attack
+   */
+  override def allowAttack(): Unit = ()
+
+  /**
+   * a magical weapon can always cast spells
+   */
+  override def allowSpell(): Unit = ()
 }

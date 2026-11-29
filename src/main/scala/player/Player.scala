@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package player
 
-import persons.Entity
+import entities.Entity
 
 
 /**

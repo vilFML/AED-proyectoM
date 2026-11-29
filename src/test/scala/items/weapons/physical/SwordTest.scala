@@ -14,8 +14,8 @@ class SwordTest extends FunSuite {
   test("Sword initialization and properties") {
     assertEquals(weapon.name, "Sword")
     assertEquals(weapon.category, "Sword")
-    assertEquals(weapon.dmgType, "Physical")
-    assertEquals(weapon.dmgPoints, 30)
+    assertEquals(weapon.damageType, "Physical")
+    assertEquals(weapon.damagePoints, 30)
     assertEquals(weapon.getWeight, 10.0f)
   }
 }

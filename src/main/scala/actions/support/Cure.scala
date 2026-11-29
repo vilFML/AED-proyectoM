@@ -3,8 +3,6 @@ package actions.support
 
 import controller.{Source, Target}
 
-import exceptions.specializations.InvalidTargetException
-
 /**
  * Heal action
  */
@@ -32,9 +30,6 @@ class Cure extends AbstractSupportAction {
    */
   override def doAction(source: Source, target: Target): Unit =
     checkBasics(source, target)
-    if (target.isEnemy)
-      throw new InvalidTargetException(s"${target.name} is an enemy and cannot receive Cure")
-    checkSpell(source, manaCost)
-    source.spendMana(manaCost)
+    source.authorizeCure(this)
     target.receiveCure(this, source)
 }

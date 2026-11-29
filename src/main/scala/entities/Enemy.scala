@@ -1,9 +1,12 @@
 package cl.uchile.dcc
-package persons
+package entities
 
-import actions.ofensives.Attack
+import actions.offensive.Attack
+import actions.support.Cure
 import actions.{Action, Move}
-import persons.characters.AbstractCharacter
+import controller.Source
+import entities.characters.AbstractCharacter
+import exceptions.specializations.InvalidTargetException
 
 
 /**
@@ -17,7 +20,7 @@ class Enemy(name: String = "Enemy") extends AbstractCharacter(name) {
   var healthPoints: Int = 100
 
   /**
-   *  attack points default to 100
+   * default attack points: 1
    */
   var attackPoints: Int = 1
 
@@ -37,7 +40,7 @@ class Enemy(name: String = "Enemy") extends AbstractCharacter(name) {
   val role: String = "Enemy"
 
   /**
-   *
+   * enemy attack type
    */
   override val attackType: String = "Physical"
   
@@ -60,16 +63,25 @@ class Enemy(name: String = "Enemy") extends AbstractCharacter(name) {
     List(new Attack, new Move)
 
   /**
-   * is always hostile
-   *  @return true
+   * enemies can attack without a weapon
+   * @param attack action to authorize
    */
-  override def isEnemy: Boolean = true
+  override def authorizeAttack(attack: Attack): Unit = ()
 
   /**
-   * enemy doesnt need weapon to attack
-   * @return true
+   * enemies cannot receive cure
+   * @param cure action to receive
+   * @param source who casts it
    */
-  override def hasWeapon: Boolean = true
+  override def receiveCure(cure: Cure, source: Source): Unit =
+    throw new InvalidTargetException(s"$name is an enemy and cannot receive Cure")
+
+  /**
+   * purification has no effect beyond validating the target
+   * @param purification action to receive
+   * @param source who casts it
+   */
+  override def receivePurification(purification: actions.support.Purification, source: Source): Unit = ()
 
   /**
    * initialize action points

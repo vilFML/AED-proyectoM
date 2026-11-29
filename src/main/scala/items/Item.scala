@@ -2,17 +2,17 @@ package cl.uchile.dcc
 package items
 
 /**
- * Item interface
+ * Object interface of usable items
  */
 trait Item {
 
   /**
-   * an item has name
+   * object name
    */
   var name: String
 
   /**
-   * item has its use
+   * object effect
    */
   def use(): Unit
 }

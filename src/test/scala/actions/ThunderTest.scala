@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package actions
 
-import actions.ofensives.Thunder
+import actions.offensive.Thunder
 
 import munit.FunSuite
 

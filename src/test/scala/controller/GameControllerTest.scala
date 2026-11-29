@@ -1,11 +1,11 @@
 package cl.uchile.dcc
 package controller
 
-import actions.ofensives.Attack
+import actions.offensive.Attack
 import items.weapons.physical.Sword
-import persons.Enemy
-import persons.characters.Knight
-import persons.characters.magicChars.BlackMage
+import entities.Enemy
+import entities.characters.Knight
+import entities.characters.magic.BlackMage
 
 import munit.FunSuite
 

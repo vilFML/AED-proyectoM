@@ -1,7 +1,7 @@
 package cl.uchile.dcc
-package persons.characters.magicChars
+package entities.characters.magicChars
 
-import persons.characters.AbstractCharacter
+import entities.characters.AbstractCharacter
 
 /**
  * sub-specialization of playable character
@@ -25,8 +25,8 @@ abstract class AbstractMagicCharacter(name: String) extends AbstractCharacter(na
     manaPoints - spentMana
 
   /**
-   * check if has mana to spend
-   * @param amount
+   * check if they have mana to spend
+   * @param amount mana points to spend
    * @return true if allowed
    */
   override def canSpendMana(amount: Int): Boolean =

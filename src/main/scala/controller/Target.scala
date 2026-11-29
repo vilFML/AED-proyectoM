@@ -2,7 +2,7 @@ package cl.uchile.dcc
 package controller
 
 import actions.Move
-import actions.ofensives.{Attack, Meteor, Thunder}
+import actions.offensive.{Attack, Meteor, Thunder}
 import actions.support.{Cure, Purification}
 import actions.use.{ConsumePotion, EquipWeapon}
 
@@ -79,10 +79,4 @@ trait Target {
    * @return
    */
   def isAlive: Boolean
-
-  /**
-   * validation enemy status
-   * @return
-   */
-  def isEnemy: Boolean
 }

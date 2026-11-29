@@ -3,23 +3,24 @@ package controller
 
 import actions.Action
 import exceptions.GameException
-import persons.Entity
-import turns.{TurnScheduler, TurnSchedulerTrait}
+import entities.Entity
+import turns.{BaseTurnScheduler, TurnScheduler}
 
 import scala.collection.mutable
 
 /**
  * game controller
+ * registers units, manages turns, executes actions
  */
 class GameController {
-  private var scheduler: TurnSchedulerTrait = new TurnScheduler
+  private var scheduler: TurnScheduler = new BaseTurnScheduler
   private val units: mutable.Map[String, Entity] = mutable.Map()
   private val tickSize: Float = 10f
   private val maxTicks: Int = 10000
 
   /**
-   * registers a unit
-   * @param unit name has to be unique
+   * register new unit
+   * @param unit unit to register, name has to be unique
    */
   def registerUnit(unit: Entity): Unit = {
     units(unit.name) = unit
@@ -27,13 +28,13 @@ class GameController {
   }
 
   /**
-   * get currently playing unit
-   * @return unit
+   * current playing unit
+   * @return in-turn unit, None if no unit playing
    */
   def getCurrentUnit: Option[Entity] = scheduler.getInTurnUnit
 
   /**
-   * next unit in turn
+   * next turn until any unit completes action bar
    */
   def advanceTurn(): Unit = {
     var ready = scheduler.getCompletedActionBarsUnits
@@ -52,9 +53,9 @@ class GameController {
   }
 
   /**
-   * stores available action for a unit
-   * @param unit
-   * @return
+   * available unit actions
+   * @param unit unit checked
+   * @return available actions
    */
   def getAvailableActions(unit: Entity): List[Action] =
     unit.getAvailableActions
@@ -63,6 +64,7 @@ class GameController {
    * in-turn unit executes action
    * @param action to execute
    * @param target pointed at
+   * @return true if action executed correctly
    */
   def executeAction(action: Action, target: Target): Boolean = {
     val source = getCurrentUnit.getOrElse(
@@ -77,10 +79,11 @@ class GameController {
     }
 
   /**
-   * start new game
+   * starts new game,
+   * cleans units and turns
    */
   def resetGame(): Unit =
-    scheduler = new TurnScheduler
+    scheduler = new BaseTurnScheduler
     units.clear()
 }
 

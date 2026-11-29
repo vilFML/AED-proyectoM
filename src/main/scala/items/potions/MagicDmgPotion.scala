@@ -1,6 +1,12 @@
 package cl.uchile.dcc
 package items.potions
 
+import controller.Source
+
+/**
+ * magic damage potion
+ * increases 10 damage points
+ */
 class MagicDmgPotion extends AbstractPotion{
 
   /**
@@ -18,4 +24,11 @@ class MagicDmgPotion extends AbstractPotion{
    */
   override def use(): Unit =
     println(s"$name consumed. Increased $points of magic damage.")
+
+  /**
+   * increases the magic bonus of the drinker
+   * @param source who consumes the potion
+   */
+  override protected def applyTo(source: Source): Unit =
+    source.boostMagicPower(points.toDouble)
 }

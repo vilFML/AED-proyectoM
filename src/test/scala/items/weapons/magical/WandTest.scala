@@ -14,8 +14,8 @@ class WandTest extends FunSuite {
   test("Wand initialization and properties") {
     assertEquals(weapon.name, "Wand")
     assertEquals(weapon.category, "Wand")
-    assertEquals(weapon.dmgType, "Magical")
-    assertEquals(weapon.dmgPoints, 40)
+    assertEquals(weapon.damageType, "Magical")
+    assertEquals(weapon.damagePoints, 40)
     assertEquals(weapon.getWeight, 2.5f)
   }
 }

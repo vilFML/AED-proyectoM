@@ -14,8 +14,8 @@ class DaggerTest extends FunSuite {
   test("Dagger initialization and properties") {
     assertEquals(weapon.name, "Dagger")
     assertEquals(weapon.category, "Dagger")
-    assertEquals(weapon.dmgType, "Physical")
-    assertEquals(weapon.dmgPoints, 40)
+    assertEquals(weapon.damageType, "Physical")
+    assertEquals(weapon.damagePoints, 40)
     assertEquals(weapon.getWeight, 1.0f)
   }
 }

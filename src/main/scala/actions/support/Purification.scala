@@ -3,8 +3,6 @@ package actions.support
 
 import controller.{Source, Target}
 
-import exceptions.specializations.InvalidTargetException
-
 /**
  * Action removes debuffs
  */
@@ -32,9 +30,6 @@ class Purification extends AbstractSupportAction {
    */
   override def doAction(source: Source, target: Target): Unit =
     checkBasics(source, target)
-    if (!target.isEnemy)
-      throw new InvalidTargetException(s"${target.name} is not an enemy and cannot receive Purification")
-    checkSpell(source, manaCost)
-    source.spendMana(manaCost)
+    source.authorizePurification(this)
     target.receivePurification(this, source)
 }

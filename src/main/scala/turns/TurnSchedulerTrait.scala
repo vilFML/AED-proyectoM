@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package turns
 
-import persons.Entity
+import entities.Entity
 
 /**
  * Controls game turn logic

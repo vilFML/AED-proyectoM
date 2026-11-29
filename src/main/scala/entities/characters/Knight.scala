@@ -1,21 +1,27 @@
 package cl.uchile.dcc
-package persons.characters
+package entities.characters
 
-import actions.ofensives.Attack
+import actions.offensive.Attack
 import actions.use.{ConsumePotion, EquipWeapon}
 import actions.{Action, Move}
+import items.weapons.physical.Sword
 
 /**
- * @param name assign name to pj when created
+ * Knight: physical damage, sword-only
+ * @param name assign name on creation
  */
 class Knight(name: String = "Knight") extends AbstractCharacter(name) {
 
   /**
    * each stat for role
    */
+  /** health points */
   var healthPoints: Int = 100
+  /** attack points */
   var attackPoints: Int = 25
+  /** defense points */
   var defensePoints: Int = 20
+  /** unit weight */
   var weight: Int = 50
 
   /**
@@ -41,9 +47,11 @@ class Knight(name: String = "Knight") extends AbstractCharacter(name) {
     List(new Attack, new Move, new EquipWeapon, new ConsumePotion)
 
   /**
-   * can only wield swords
+   * a knight can equip swords
+   * @param sword to equip
    */
-  override val allowedWeaponCategories: Set[String] = Set("Sword")
+  override def equipSword(sword: Sword): Unit =
+    setWeapon(sword)
 
   //initialize action points
   calculateMaxActionPoints()

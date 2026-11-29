@@ -2,8 +2,10 @@ package cl.uchile.dcc
 package actions.use
 
 import actions.AbstractAction
-import scala.collection.mutable.ArrayBuffer
 
+/**
+ * base class for actions that use an item
+ */
 abstract class AbstractUse extends AbstractAction {
 
   /**
@@ -12,16 +14,9 @@ abstract class AbstractUse extends AbstractAction {
   override val name: String
 
   /**
-   * action to use items requires a list of items
-   */
-  var usables: ArrayBuffer[String]
-
-  /**
    * to deploy action
    * @return the name of the action
    */
   override def getActionName: String =
     name
-
-  
 }

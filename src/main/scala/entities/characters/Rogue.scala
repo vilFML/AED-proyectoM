@@ -1,18 +1,27 @@
 package cl.uchile.dcc
-package persons.characters
+package entities.characters
 
-import actions.ofensives.Attack
+import actions.offensive.Attack
 import actions.use.{ConsumePotion, EquipWeapon}
 import actions.{Action, Move}
+import items.weapons.physical.Dagger
 
+/**
+ * Rogue: Physical damage, dagger-only
+ * @param name assign name on creation
+ */
 class Rogue(name: String = "Rogue") extends AbstractCharacter(name) {
 
   /**
    * each stat for role
    */
+  /** health points */
   var healthPoints: Int = 50
+  /** attack points */
   var attackPoints: Int = 35
+  /** defenese points */
   var defensePoints: Int = 5
+  /** unit weight */
   var weight: Int = 10
 
   /**
@@ -39,9 +48,11 @@ class Rogue(name: String = "Rogue") extends AbstractCharacter(name) {
     List(new Attack, new Move, new EquipWeapon, new ConsumePotion)
 
   /**
-   * can only wield daggers
+   * a rogue can equip daggers
+   * @param dagger to equip
    */
-  override val allowedWeaponCategories: Set[String] = Set("Dagger")
+  override def equipDagger(dagger: Dagger): Unit =
+    setWeapon(dagger)
 
   //initialize action points
   calculateMaxActionPoints()

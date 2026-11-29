@@ -6,6 +6,8 @@ import actions.support.{Cure, Purification}
 import actions.use.{ConsumePotion, EquipWeapon}
 import actions.{Action, Move}
 
+import cl.uchile.dcc.entities.characters.magicChars.AbstractMagicCharacter
+
 class WhiteMage(name: String = "White Mage") extends AbstractMagicCharacter(name) {
 
   /**

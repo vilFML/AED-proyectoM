@@ -1,5 +1,5 @@
 package cl.uchile.dcc
-package persons
+package entities
 
 import actions.Action
 import controller.{Source, Target}
@@ -48,12 +48,12 @@ trait Entity extends Source with Target{
 
   /**
    * outputs its max action points stored
-   * @return a float with the pj's max action points
+   * @return a float with the character's max action points
    */
   def getMaxActionPoints: Float
 
   /**
-   * pj outputs its current action points stored
+   * character outputs its current action points stored
    * @return float as the action points
    */
   def getCurrentActionPoints: Float
@@ -65,7 +65,7 @@ trait Entity extends Source with Target{
   def setCurrentActionPoints(amount: Float): Unit
 
   /**
-   * pj can refill its action bar
+   * character can refill its action bar
    */
   def rebootActionBar(): Unit
 
@@ -75,7 +75,7 @@ trait Entity extends Source with Target{
   def increaseActionPoints(amount: Float): Unit
 
   /**
-   * communicates if the pj completed its action bar
+   * communicates if the character completed its action bar
    * @return true if its bar is completed
    */
   def isActionBarCompleted: Boolean

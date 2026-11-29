@@ -1,13 +1,13 @@
 package cl.uchile.dcc
 package actions
 
-import actions.ofensives.{Attack, Thunder}
+import actions.offensive.{Attack, Thunder}
 import actions.support.Cure
 import items.weapons.magical.{Rod, Wand}
 import items.weapons.physical.Sword
-import persons.Enemy
-import persons.characters.Knight
-import persons.characters.magicChars.{BlackMage, WhiteMage}
+import entities.Enemy
+import entities.characters.Knight
+import entities.characters.magic.{BlackMage, WhiteMage}
 
 import munit.FunSuite
 

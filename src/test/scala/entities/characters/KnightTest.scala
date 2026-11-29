@@ -1,5 +1,5 @@
 package cl.uchile.dcc
-package persons.characters
+package entities.characters
 
 import munit.FunSuite
 import scala.compiletime.uninitialized
@@ -19,8 +19,6 @@ class KnightTest extends FunSuite {
     assertEquals(character.defensePoints, 20)
     assertEquals(character.getWeight, 50f)
     assertEquals(character.attackType, "Physical")
-    assertEquals(character.allowedWeaponCategories, Set("Sword"))
     assertEquals(character.getHostility, false)
-    assertEquals(character.isEnemy, false)
   }
 }

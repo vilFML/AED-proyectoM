@@ -20,5 +20,5 @@ abstract class AbstractWeapon extends Weapon {
    * weapon use is an attack
    */
   override def use(): Unit =
-    println(s"Attacking with $name for $dmgPoints.")
+    println(s"Attacking with $name for $damagePoints.")
 }

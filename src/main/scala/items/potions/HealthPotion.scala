@@ -1,10 +1,11 @@
 package cl.uchile.dcc
 package items.potions
 
+import controller.Source
+
 /**
  * Health portion restores 10 points of health
  */
-
 class HealthPotion extends AbstractPotion {
   /**
    * potion name
@@ -21,5 +22,12 @@ class HealthPotion extends AbstractPotion {
    */
   override def use(): Unit =
     println(s"$name consumed. Restored $points health points.")
+
+  /**
+   * restores health points to the drinker
+   * @param source who consumes the potion
+   */
+  override protected def applyTo(source: Source): Unit =
+    source.restoreHealth(points)
 
 }

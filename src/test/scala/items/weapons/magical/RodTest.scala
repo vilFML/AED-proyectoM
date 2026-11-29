@@ -14,8 +14,8 @@ class RodTest extends FunSuite {
   test("Rod initialization and properties") {
     assertEquals(weapon.name, "Rod")
     assertEquals(weapon.category, "Rod")
-    assertEquals(weapon.dmgType, "Magical")
-    assertEquals(weapon.dmgPoints, 30)
+    assertEquals(weapon.damageType, "Magical")
+    assertEquals(weapon.damagePoints, 30)
     assertEquals(weapon.getWeight, 5.0f)
   }
 }

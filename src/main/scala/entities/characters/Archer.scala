@@ -1,18 +1,27 @@
 package cl.uchile.dcc
-package persons.characters
+package entities.characters
 
-import actions.ofensives.Attack
+import actions.offensive.Attack
 import actions.use.{ConsumePotion, EquipWeapon}
 import actions.{Action, Move}
+import items.weapons.physical.Bow
 
+/**
+ * archer: physical damage, only bows
+ * @param name assigned name on creation
+ */
 class Archer(name: String = "Archer") extends AbstractCharacter(name) {
 
   /**
    * each stat for role
    */
+  /** health points */
   var healthPoints: Int = 50
+  /** attack points */
   var attackPoints: Int = 15
+  /** defense points */
   var defensePoints: Int = 5
+  /** unit weight */
   var weight: Int = 15
 
   /**
@@ -39,9 +48,11 @@ class Archer(name: String = "Archer") extends AbstractCharacter(name) {
     List(new Attack, new Move, new EquipWeapon, new ConsumePotion)
 
   /**
-   * can only wield bows
+   * an archer can equip bows
+   * @param bow to equip
    */
-  override val allowedWeaponCategories: Set[String] = Set("Bow")
+  override def equipBow(bow: Bow): Unit =
+    setWeapon(bow)
 
   //initialize action points
   calculateMaxActionPoints()

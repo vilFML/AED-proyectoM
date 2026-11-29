@@ -1,7 +1,8 @@
 package cl.uchile.dcc
 package map
 
-import persons.Entity
+import entities.Entity
+
 
 /**
  * the class of a certain panel
@@ -34,7 +35,7 @@ class singularPanel(inX: Int = 0, inY: Int = 0) extends Panel{
 
   /**
    * method to check if panel is adjacent
-   * @param panel2
+   * @param panel2 panel to check adjacency
    *  @return true if adjacent
    */
   override def isAdjacent(panel2: Panel): Boolean = {

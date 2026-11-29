@@ -1,10 +1,11 @@
 package cl.uchile.dcc
 package items.potions
 
+import controller.Source
+
 /**
  * Mana potion restores 10 mana points
  */
-
 class ManaPotion extends AbstractPotion{
 
   /**
@@ -22,4 +23,11 @@ class ManaPotion extends AbstractPotion{
    */
   override def use(): Unit =
     println(s"$name consumed. Restored $points mana points.")
+
+  /**
+   * restores spent mana to the drinker
+   * @param source who consumes the potion
+   */
+  override protected def applyTo(source: Source): Unit =
+    source.restoreMana(points)
 }

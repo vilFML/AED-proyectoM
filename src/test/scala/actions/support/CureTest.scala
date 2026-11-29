@@ -3,9 +3,9 @@ package actions
 
 import actions.support.Cure
 import items.weapons.magical.Wand
-import persons.Enemy
-import persons.characters.Knight
-import persons.characters.magicChars.WhiteMage
+import entities.Enemy
+import entities.characters.Knight
+import entities.characters.magic.WhiteMage
 import exceptions.specializations.InvalidTargetException
 import munit.FunSuite
 import scala.compiletime.uninitialized

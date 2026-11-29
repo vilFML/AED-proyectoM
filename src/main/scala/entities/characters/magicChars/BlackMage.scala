@@ -1,5 +1,5 @@
 package cl.uchile.dcc
-package persons.characters.magicChars
+package entities.characters.magicChars
 
 import actions.ofensives.{Attack, Meteor, Thunder}
 import actions.use.{ConsumePotion, EquipWeapon}

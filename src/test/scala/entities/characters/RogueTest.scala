@@ -1,5 +1,5 @@
 package cl.uchile.dcc
-package persons.characters
+package entities.characters
 
 import munit.FunSuite
 import scala.compiletime.uninitialized
@@ -19,8 +19,6 @@ class RogueTest extends FunSuite {
     assertEquals(character.defensePoints, 5)
     assertEquals(character.getWeight, 10f)
     assertEquals(character.attackType, "Physical")
-    assertEquals(character.allowedWeaponCategories, Set("Dagger"))
     assertEquals(character.getHostility, false)
-    assertEquals(character.isEnemy, false)
   }
 }
