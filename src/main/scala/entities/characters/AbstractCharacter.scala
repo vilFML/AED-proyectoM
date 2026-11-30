@@ -5,7 +5,8 @@ import actions.offensive.{Attack, Meteor, Thunder}
 import actions.support.{Cure, Purification}
 import actions.Action
 import controller.{AbstractSource, BaseTarget, Source}
-import entities.Entity
+import entities.{Entity, UnitDefeatedPublisher}
+import events.UnitDefeated
 import exceptions.specializations.{InvalidActionException, InvalidTargetException, InvalidWeaponException}
 import items.weapons.{NoWeapon, Weapon}
 import items.weapons.magical.{Rod, Wand}
@@ -203,12 +204,21 @@ abstract class AbstractCharacter(val name: String) extends AbstractSource with B
   override def getAvailableActions: List[Action] = availableActions
 
   /**
+   * publisher that reports when the unit is defeated
+   */
+  override val defeatPublisher: UnitDefeatedPublisher = new UnitDefeatedPublisher
+
+  /**
    * character receives damage
+   * notifies the defeat publisher only on the alive to defeated transition
    * @param raw dmg to process
    */
   protected def applyDamage(raw: Double): Unit = {
+    val wasAlive = isAlive
     val dmg = math.max(0.0, raw - defensePoints).toInt
     healthPoints = math.max(0, healthPoints - dmg)
+    if (wasAlive && !isAlive)
+      defeatPublisher.notifyObservers(new UnitDefeated(this))
   }
 
   /**

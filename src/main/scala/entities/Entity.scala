@@ -3,6 +3,8 @@ package entities
 
 import actions.Action
 import controller.{Source, Target}
+import events.UnitDefeated
+import observer.subjects.Subject
 
 /**
  * Game unit interface
@@ -92,4 +94,9 @@ trait Entity extends Source with Target{
    * @return available actions
    */
   def getAvailableActions: List[Action]
+
+  /**
+   * publisher that reports when the unit is defeated
+   */
+  def defeatPublisher: Subject[UnitDefeated]
 }
