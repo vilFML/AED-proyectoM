@@ -3,6 +3,7 @@ package player
 
 import entities.Entity
 import events.PlayerDefeated
+import items.potions.AbstractPotion
 import observer.subjects.Subject
 import player.handlers.UnitDefeatedHandler
 
@@ -20,6 +21,11 @@ class ActivePlayer(val name: String = "Player") extends Player {
   override protected val units: mutable.Set[Entity] = mutable.Set[Entity]()
 
   /**
+   * starts with an empty mutable list of potions
+   */
+  private val potions: mutable.ListBuffer[AbstractPotion] = mutable.ListBuffer[AbstractPotion]()
+
+  /**
    * publisher that reports when the player is defeated
    */
   override val defeatPublisher: Subject[PlayerDefeated] = new PlayerDefeatedPublisher
@@ -35,6 +41,26 @@ class ActivePlayer(val name: String = "Player") extends Player {
       unit.defeatPublisher.attach(new UnitDefeatedHandler(this))
     }
   }
+
+  /**
+   * adds a potion to the inventory
+   * @param potion potion to add
+   */
+  override def addPotion(potion: AbstractPotion): Unit = {
+    potions += potion
+  }
+
+  /**
+   * current potions in inventory order
+   * @return immutable copy of the potions
+   */
+  override def getPotions: List[AbstractPotion] = potions.toList
+
+  /**
+   * amount of potions in the inventory
+   * @return number of stored potions
+   */
+  override def getPotionsSize: Int = potions.size
 
   /**
    * current units, alive or defeated

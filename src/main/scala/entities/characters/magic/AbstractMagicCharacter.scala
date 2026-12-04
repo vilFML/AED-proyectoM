@@ -27,8 +27,8 @@ abstract class AbstractMagicCharacter(name: String) extends AbstractCharacter(na
     manaPoints - spentMana
 
   /**
-   * check if has mana to spend
-   * @param amount
+   * check if it has mana to spend
+   * @param amount mana points to spend
    * @return true if allowed
    */
   def canSpendMana(amount: Int): Boolean =
@@ -49,7 +49,7 @@ abstract class AbstractMagicCharacter(name: String) extends AbstractCharacter(na
   protected def payForSpell(manaCost: Int): Unit = {
     equippedWeapon.allowSpell()
 
-    if (canSpendMana(manaCost) == false)
+    if (!canSpendMana(manaCost))
       throw new InsufficientManaException(s"$name needs $manaCost mana to cast this spell")
 
     spendMana(manaCost)

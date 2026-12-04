@@ -3,6 +3,7 @@ package player
 
 import entities.Entity
 import events.PlayerDefeated
+import items.potions.AbstractPotion
 import observer.subjects.Subject
 
 import scala.collection.mutable
@@ -26,6 +27,24 @@ trait Player {
    * @param unit unit to add
    */
   def addUnit(unit: Entity): Unit
+
+  /**
+   * adds a potion to the player's inventory
+   * @param potion potion to add
+   */
+  def addPotion(potion: AbstractPotion): Unit
+
+  /**
+   * current potions in inventory order
+   * @return immutable copy of the potions
+   */
+  def getPotions: List[AbstractPotion]
+
+  /**
+   * amount of potions in the inventory
+   * @return number of stored potions
+   */
+  def getPotionsSize: Int
 
   /**
    * current units, alive or defeated

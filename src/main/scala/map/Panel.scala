@@ -73,7 +73,7 @@ trait Panel extends BaseTarget {
       throw new InvalidMoveException(s"${source.name} is not on the map")
 
     val from: Panel = source.position.get
-    if (from.isAdjacent(this) == false)
+    if (!from.isAdjacent(this))
       throw new InvalidMoveException(
         s"${source.name} cannot move from (${from.x}, ${from.y}) to ($x, $y): panels are not adjacent")
 

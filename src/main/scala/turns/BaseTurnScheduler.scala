@@ -119,7 +119,7 @@ class BaseTurnScheduler extends TurnScheduler {
     if (currentlyInTurnCharacter.isEmpty) {
       println("There is no character currently in turn.")
     }
-    else{                                                                       //if there is a in-turn character
+    else{                                                                       //if there is an in-turn character
       returnChar = currentlyInTurnCharacter                                     //return the object
       println(s"Currently in-turn character: ${returnChar.toString}")           //print the character in turn
     }

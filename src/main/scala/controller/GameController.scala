@@ -5,6 +5,7 @@ import actions.Action
 import controller.handlers.PlayerDefeatedHandler
 import exceptions.GameException
 import entities.Entity
+import factories.players.{PlayerFactory, RandomPartyFactory}
 import player.Player
 import turns.{BaseTurnScheduler, TurnScheduler}
 
@@ -13,8 +14,13 @@ import scala.collection.mutable
 /**
  * game controller
  * registers units and players, manages turns, executes actions
+ * @param heroesFactory factory that creates the hero party
+ * @param enemiesFactory factory that creates the enemy party
  */
-class GameController {
+class GameController(
+    heroesFactory: PlayerFactory = RandomPartyFactory.heroes(),
+    enemiesFactory: PlayerFactory = RandomPartyFactory.enemies()
+) {
   private var scheduler: TurnScheduler = new BaseTurnScheduler
   private val units: mutable.Map[String, Entity] = mutable.Map()
   private val players: mutable.ListBuffer[Player] = mutable.ListBuffer[Player]()
@@ -44,6 +50,35 @@ class GameController {
       player.defeatPublisher.attach(new PlayerDefeatedHandler(this))
     }
   }
+
+  /**
+   * starts a new game and builds both parties with the configured factories.
+   * players are registered first, then every created unit.
+   * the turn is not advanced here.
+   */
+  def initializeGame(): Unit = {
+    resetGame()
+    val heroes = heroesFactory.make("Heroes")
+    val enemies = enemiesFactory.make("Enemies")
+    registerPlayer(heroes)
+    registerPlayer(enemies)
+
+    val heroUnits = heroes.getUnits.iterator
+    while (heroUnits.hasNext) {
+      registerUnit(heroUnits.next())
+    }
+
+    val enemyUnits = enemies.getUnits.iterator
+    while (enemyUnits.hasNext) {
+      registerUnit(enemyUnits.next())
+    }
+  }
+
+  /**
+   * registered players in registration order
+   * @return immutable copy of the players
+   */
+  def getPlayers: List[Player] = players.toList
 
   /**
    * current playing unit
