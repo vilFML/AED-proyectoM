@@ -1,0 +1,9 @@
+[debug] Running TaskDef(cl.uchile.dcc.controller.GameOverTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.controller.GameControllerTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.controller.GameControllerFactoriesTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Summary for munit not available.
+[info] Passed: Total 20, Failed 0, Errors 0, Passed 20
+[debug] Passed tests:
+[debug] 	cl.uchile.dcc.controller.GameControllerTest
+[debug] 	cl.uchile.dcc.controller.GameOverTest
+[debug] 	cl.uchile.dcc.controller.GameControllerFactoriesTest

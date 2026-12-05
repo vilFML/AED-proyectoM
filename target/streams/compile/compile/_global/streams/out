@@ -1,0 +1,55 @@
+[error] -- [E008] Not Found Error: /home/vill/Dev/Repos/mememon-vilFML/src/main/scala/actions/ofensives/Attack.scala:30:14 
+[error] 30 |    if(source.hasWeapon == false)
+[error]    |       ^^^^^^^^^^^^^^^^
+[error]    |      value hasWeapon is not a member of cl.uchile.dcc.controller.Source
+[error] -- [E007] Type Mismatch Error: /home/vill/Dev/Repos/mememon-vilFML/src/main/scala/actions/ofensives/Attack.scala:33:25 
+[error] 33 |    target.receiveAttack(this, source)
+[error]    |                         ^^^^
+[error]    | Found:    (Attack.this : cl.uchile.dcc.actions.ofensives.Attack)
+[error]    | Required: cl.uchile.dcc.actions.offensive.Attack²
+[error]    |
+[error]    | where:    Attack  is a class in package cl.uchile.dcc.actions.ofensives
+[error]    |           Attack² is a class in package cl.uchile.dcc.actions.offensive
+[error]    |
+[error]    | longer explanation available when compiling with `-explain`
+[error] -- [E006] Not Found Error: /home/vill/Dev/Repos/mememon-vilFML/src/main/scala/actions/ofensives/Meteor.scala:33:4 
+[error] 33 |    checkSpell(source, manaCost)
+[error]    |    ^^^^^^^^^^
+[error]    |    Not found: checkSpell
+[error]    |
+[error]    | longer explanation available when compiling with `-explain`
+[error] -- [E008] Not Found Error: /home/vill/Dev/Repos/mememon-vilFML/src/main/scala/actions/ofensives/Meteor.scala:34:11 
+[error] 34 |    source.spendMana(manaCost)
+[error]    |    ^^^^^^^^^^^^^^^^
+[error]    |    value spendMana is not a member of cl.uchile.dcc.controller.Source
+[error] -- [E007] Type Mismatch Error: /home/vill/Dev/Repos/mememon-vilFML/src/main/scala/actions/ofensives/Meteor.scala:35:25 
+[error] 35 |    target.receiveMeteor(this, source)
+[error]    |                         ^^^^
+[error]    | Found:    (Meteor.this : cl.uchile.dcc.actions.ofensives.Meteor)
+[error]    | Required: cl.uchile.dcc.actions.offensive.Meteor²
+[error]    |
+[error]    | where:    Meteor  is a class in package cl.uchile.dcc.actions.ofensives
+[error]    |           Meteor² is a class in package cl.uchile.dcc.actions.offensive
+[error]    |
+[error]    | longer explanation available when compiling with `-explain`
+[error] -- [E006] Not Found Error: /home/vill/Dev/Repos/mememon-vilFML/src/main/scala/actions/ofensives/Thunder.scala:35:4 
+[error] 35 |    checkSpell(source, manaCost)
+[error]    |    ^^^^^^^^^^
+[error]    |    Not found: checkSpell
+[error]    |
+[error]    | longer explanation available when compiling with `-explain`
+[error] -- [E008] Not Found Error: /home/vill/Dev/Repos/mememon-vilFML/src/main/scala/actions/ofensives/Thunder.scala:36:11 
+[error] 36 |    source.spendMana(manaCost)
+[error]    |    ^^^^^^^^^^^^^^^^
+[error]    |    value spendMana is not a member of cl.uchile.dcc.controller.Source
+[error] -- [E007] Type Mismatch Error: /home/vill/Dev/Repos/mememon-vilFML/src/main/scala/actions/ofensives/Thunder.scala:37:26 
+[error] 37 |    target.receiveThunder(this, source)
+[error]    |                          ^^^^
+[error]    |Found:    (Thunder.this : cl.uchile.dcc.actions.ofensives.Thunder)
+[error]    |Required: cl.uchile.dcc.actions.offensive.Thunder²
+[error]    |
+[error]    |where:    Thunder  is a class in package cl.uchile.dcc.actions.ofensives
+[error]    |          Thunder² is a class in package cl.uchile.dcc.actions.offensive
+[error]    |
+[error]    | longer explanation available when compiling with `-explain`
+[error] 8 errors found

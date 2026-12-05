@@ -1,0 +1,17 @@
+[debug] Created transactional ClassFileManager with tempDir = /home/vill/Dev/Repos/mememon-vilFML/target/scala-3.8.2/test-classes.bak
+[debug] About to delete class files:
+[debug] 	GameControllerFactoriesTest.class
+[debug] 	StubPlayerFactory.class
+[debug] 	GameControllerFactoriesTest.tasty
+[debug] 	StubPlayerFactory.tasty
+[debug] We backup class files:
+[debug] 	GameControllerFactoriesTest.class
+[debug] 	StubPlayerFactory.class
+[debug] 	GameControllerFactoriesTest.tasty
+[debug] 	StubPlayerFactory.tasty
+[debug] Registering generated classes:
+[debug] 	GameControllerFactoriesTest.class
+[debug] 	StubPlayerFactory.class
+[debug] 	GameControllerFactoriesTest.tasty
+[debug] 	StubPlayerFactory.tasty
+[debug] Removing the temporary directory used for backing up class files: /home/vill/Dev/Repos/mememon-vilFML/target/scala-3.8.2/test-classes.bak

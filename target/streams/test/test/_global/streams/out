@@ -1,0 +1,121 @@
+[debug] Running TaskDef(cl.uchile.dcc.turns.TurnSchedulerTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.actions.PurificationTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.actions.EquipWeaponTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.actions.MeteorTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.actions.AttackTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.items.weapons.physical.SwordTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.factories.weapons.RodFactoryTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.items.potions.MagicDmgPotionTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.map.SquareMap3x3Test, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.items.potions.PotionEffectsTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.factories.characters.RogueFactoryTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.factories.weapons.SwordFactoryTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.factories.characters.EnemyFactoryTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.observer.BaseSubjectTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.factories.characters.ArcherFactoryTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.factories.potions.DefensePotionFactoryTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.factories.characters.KnightFactoryTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.factories.weapons.BowFactoryTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.actions.SpellMechanicsTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.factories.potions.RandomPotionFactoryTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.factories.weapons.DaggerFactoryTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.actions.ThunderTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.actions.RoleWeaponTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.actions.DoubleDispatchTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.entities.EnemyTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.items.weapons.physical.DaggerTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.factories.potions.MagicDmgPotionFactoryTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.entities.characters.RogueTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.controller.GameControllerTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.items.weapons.physical.BowTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.actions.MoveMechanicsTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.items.weapons.NoWeaponTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.factories.characters.BlackMageFactoryTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.items.potions.HealthPotionTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.actions.MoveTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.entities.characters.magic.WhiteMageTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.player.ActivePlayerDefeatTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.player.ActivePlayerTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.factories.potions.HealthPotionFactoryTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.player.ActivePlayerPotionsTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.entities.UnitDefeatNotificationTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.actions.ConsumePotionTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.factories.potions.ManaPotionFactoryTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.actions.CureTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.items.potions.DefensePotionTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.controller.GameControllerFactoriesTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.controller.GameOverTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.TemplateConfigurationSmokeTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.actions.TargetRejectionTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.factories.players.RandomPartyFactoryTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.entities.characters.KnightTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.factories.characters.WhiteMageFactoryTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.entities.characters.ArcherTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.map.SingularPanelTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.factories.weapons.WandFactoryTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.items.weapons.magical.WandTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.entities.characters.magic.BlackMageTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.actions.AttackMechanicsTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Running TaskDef(cl.uchile.dcc.items.weapons.magical.RodTest, CustomFingerprint{suite='munit.Suite'}, false, [SuiteSelector])
+[debug] Summary for munit not available.
+[info] Passed: Total 239, Failed 0, Errors 0, Passed 239
+[debug] Passed tests:
+[debug] 	cl.uchile.dcc.items.weapons.NoWeaponTest
+[debug] 	cl.uchile.dcc.actions.CureTest
+[debug] 	cl.uchile.dcc.factories.weapons.RodFactoryTest
+[debug] 	cl.uchile.dcc.factories.weapons.BowFactoryTest
+[debug] 	cl.uchile.dcc.actions.TargetRejectionTest
+[debug] 	cl.uchile.dcc.actions.AttackTest
+[debug] 	cl.uchile.dcc.controller.GameControllerTest
+[debug] 	cl.uchile.dcc.factories.characters.BlackMageFactoryTest
+[debug] 	cl.uchile.dcc.actions.ThunderTest
+[debug] 	cl.uchile.dcc.actions.ConsumePotionTest
+[debug] 	cl.uchile.dcc.factories.characters.EnemyFactoryTest
+[debug] 	cl.uchile.dcc.items.weapons.physical.BowTest
+[debug] 	cl.uchile.dcc.entities.UnitDefeatNotificationTest
+[debug] 	cl.uchile.dcc.player.ActivePlayerTest
+[debug] 	cl.uchile.dcc.items.weapons.magical.RodTest
+[debug] 	cl.uchile.dcc.actions.DoubleDispatchTest
+[debug] 	cl.uchile.dcc.items.weapons.magical.WandTest
+[debug] 	cl.uchile.dcc.player.ActivePlayerDefeatTest
+[debug] 	cl.uchile.dcc.factories.characters.ArcherFactoryTest
+[debug] 	cl.uchile.dcc.factories.potions.MagicDmgPotionFactoryTest
+[debug] 	cl.uchile.dcc.controller.GameOverTest
+[debug] 	cl.uchile.dcc.controller.GameControllerFactoriesTest
+[debug] 	cl.uchile.dcc.turns.TurnSchedulerTest
+[debug] 	cl.uchile.dcc.factories.players.RandomPartyFactoryTest
+[debug] 	cl.uchile.dcc.items.weapons.physical.DaggerTest
+[debug] 	cl.uchile.dcc.factories.characters.KnightFactoryTest
+[debug] 	cl.uchile.dcc.entities.EnemyTest
+[debug] 	cl.uchile.dcc.items.potions.HealthPotionTest
+[debug] 	cl.uchile.dcc.actions.RoleWeaponTest
+[debug] 	cl.uchile.dcc.factories.weapons.WandFactoryTest
+[debug] 	cl.uchile.dcc.actions.MeteorTest
+[debug] 	cl.uchile.dcc.actions.SpellMechanicsTest
+[debug] 	cl.uchile.dcc.entities.characters.magic.WhiteMageTest
+[debug] 	cl.uchile.dcc.map.SquareMap3x3Test
+[debug] 	cl.uchile.dcc.TemplateConfigurationSmokeTest
+[debug] 	cl.uchile.dcc.actions.AttackMechanicsTest
+[debug] 	cl.uchile.dcc.factories.weapons.SwordFactoryTest
+[debug] 	cl.uchile.dcc.entities.characters.magic.BlackMageTest
+[debug] 	cl.uchile.dcc.actions.EquipWeaponTest
+[debug] 	cl.uchile.dcc.items.potions.MagicDmgPotionTest
+[debug] 	cl.uchile.dcc.items.weapons.physical.SwordTest
+[debug] 	cl.uchile.dcc.entities.characters.RogueTest
+[debug] 	cl.uchile.dcc.entities.characters.KnightTest
+[debug] 	cl.uchile.dcc.actions.PurificationTest
+[debug] 	cl.uchile.dcc.factories.weapons.DaggerFactoryTest
+[debug] 	cl.uchile.dcc.items.potions.PotionEffectsTest
+[debug] 	cl.uchile.dcc.items.potions.DefensePotionTest
+[debug] 	cl.uchile.dcc.actions.MoveTest
+[debug] 	cl.uchile.dcc.entities.characters.ArcherTest
+[debug] 	cl.uchile.dcc.factories.characters.RogueFactoryTest
+[debug] 	cl.uchile.dcc.actions.MoveMechanicsTest
+[debug] 	cl.uchile.dcc.factories.potions.HealthPotionFactoryTest
+[debug] 	cl.uchile.dcc.observer.BaseSubjectTest
+[debug] 	cl.uchile.dcc.player.ActivePlayerPotionsTest
+[debug] 	cl.uchile.dcc.factories.potions.RandomPotionFactoryTest
+[debug] 	cl.uchile.dcc.factories.characters.WhiteMageFactoryTest
+[debug] 	cl.uchile.dcc.factories.potions.DefensePotionFactoryTest
+[debug] 	cl.uchile.dcc.factories.potions.ManaPotionFactoryTest
+[debug] 	cl.uchile.dcc.map.SingularPanelTest
